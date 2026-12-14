@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevator Simulation System</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1> Virtual Building Elevator System</h1>
+            <p>10 Floors • 3 Elevators • Smart Allocation</p>
+        </header>
+
+        <div class="main-content">
+            <div class="building-container">
+                <div class="building">
+                    <div class="floor-shaft">
+                        <div class="elevator-shaft"></div>
+                        <div class="floor" data-floor="10">
+                            <span class="floor-label">10</span>
+                            <div class="call-button" onclick="requestFloor(10)">Call</div>
+                            <div class="floor-indicator" id="floor-10-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="9">
+                            <span class="floor-label">9</span>
+                            <div class="call-button" onclick="requestFloor(9)">Call</div>
+                            <div class="floor-indicator" id="floor-9-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="8">
+                            <span class="floor-label">8</span>
+                            <div class="call-button" onclick="requestFloor(8)">Call</div>
+                            <div class="floor-indicator" id="floor-8-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="7">
+                            <span class="floor-label">7</span>
+                            <div class="call-button" onclick="requestFloor(7)">Call</div>
+                            <div class="floor-indicator" id="floor-7-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="6">
+                            <span class="floor-label">6</span>
+                            <div class="call-button" onclick="requestFloor(6)">Call</div>
+                            <div class="floor-indicator" id="floor-6-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="5">
+                            <span class="floor-label">5</span>
+                            <div class="call-button" onclick="requestFloor(5)">Call</div>
+                            <div class="floor-indicator" id="floor-5-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="4">
+                            <span class="floor-label">4</span>
+                            <div class="call-button" onclick="requestFloor(4)">Call</div>
+                            <div class="floor-indicator" id="floor-4-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="3">
+                            <span class="floor-label">3</span>
+                            <div class="call-button" onclick="requestFloor(3)">Call</div>
+                            <div class="floor-indicator" id="floor-3-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="2">
+                            <span class="floor-label">2</span>
+                            <div class="call-button" onclick="requestFloor(2)">Call</div>
+                            <div class="floor-indicator" id="floor-2-indicator"></div>
+                        </div>
+                        <div class="floor" data-floor="1">
+                            <span class="floor-label">1</span>
+                            <div class="call-button" onclick="requestFloor(1)">Call</div>
+                            <div class="floor-indicator" id="floor-1-indicator"></div>
+                        </div>
+                    </div>
+
+                    <div class="elevator" id="elevator-0" data-elevator="0">
+                        <div class="elevator-car">
+                            <div class="elevator-display" id="elevator-0-display">1</div>
+                            <div class="elevator-capacity" id="elevator-0-capacity">0/8</div>
+                            <div class="elevator-doors">
+                                <div class="door left"></div>
+                                <div class="door right"></div>
+                            </div>
+                            <div class="elevator-status" id="elevator-0-status">Idle</div>
+                        </div>
+                    </div>
+                    <div class="elevator" id="elevator-1" data-elevator="1">
+                        <div class="elevator-car">
+                            <div class="elevator-display" id="elevator-1-display">1</div>
+                            <div class="elevator-capacity" id="elevator-1-capacity">0/8</div>
+                            <div class="elevator-doors">
+                                <div class="door left"></div>
+                                <div class="door right"></div>
+                            </div>
+                            <div class="elevator-status" id="elevator-1-status">Idle</div>
+                        </div>
+                    </div>
+                    <div class="elevator" id="elevator-2" data-elevator="2">
+                        <div class="elevator-car">
+                            <div class="elevator-display" id="elevator-2-display">1</div>
+                            <div class="elevator-capacity" id="elevator-2-capacity">0/8</div>
+                            <div class="elevator-doors">
+                                <div class="door left"></div>
+                                <div class="door right"></div>
+                            </div>
+                            <div class="elevator-status" id="elevator-2-status">Idle</div>
+                        </div>
+                    </div>
+                </div>
+
+        
+            <div class="controls">
+                <div class="control-group">
+                    <label>Scheduling Algorithm:</label>
+                    <select id="algorithm-select" onchange="changeAlgorithm(this.value)">
+                        <option value="fcfs">FCFS (First Come First Served)</option>
+                        <option value="look">LOOK (Elevator Algorithm)</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Simulation Mode:</label>
+                    <select id="sim-mode-select" onchange="setSimulationMode(this.value)">
+                        <option value="normal">Normal Traffic</option>
+                        <option value="rush">Rush Hour</option>
+                        <option value="random">Random Traffic</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <button id="sim-btn" onclick="toggleSimulation()">Start Simulation</button>
+                </div>
+                <div class="control-group">
+                    <button onclick="triggerEmergency()" class="emergency-btn">🚨 Emergency: Elevator Failure</button>
+                </div>
+                <div class="control-group">
+                    <button onclick="resetSystem()">Reset System</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="dashboard">
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Total Requests</h3>
+                    <div class="stat-value" id="total-requests">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Avg Waiting Time</h3>
+                    <div class="stat-value" id="avg-waiting-time">0s</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Avg Response Time</h3>
+                    <div class="stat-value" id="avg-response-time">0s</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed Requests</h3>
+                    <div class="stat-value" id="completed-requests">0</div>
+                </div>
+            </div>
+
+            <div class="elevator-status-panel">
+                <h3>Elevator Status</h3>
+                <div class="elevator-status-list">
+                    <div class="status-item" id="status-elevator-0">
+                        <span>Elevator 1: <span class="status-text" id="e-0-status">Idle</span></span>
+                        <span class="status-floor" id="e-0-floor">Floor 1</span>
+                    </div>
+                    <div class="status-item" id="status-elevator-1">
+                        <span>Elevator 2: <span class="status-text" id="e-1-status">Idle</span></span>
+                        <span class="status-floor" id="e-1-floor">Floor 1</span>
+                    </div>
+                    <div class="status-item" id="status-elevator-2">
+                        <span>Elevator 3: <span class="status-text" id="e-2-status">Idle</span></span>
+                        <span class="status-floor" id="e-2-floor">Floor 1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="waiting-requests">
+                <h3>Waiting Requests</h3>
+                <div id="waiting-list">None</div>
+            </div>
+
+            
+            <div class="analytics-panel">
+                <h3>Live Analytics</h3>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <div class="analytics-label">Avg Wait Time</div>
+                        <div class="analytics-value" id="analytics-avg-wait">0s</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-label">Busiest Floor</div>
+                        <div class="analytics-value" id="analytics-busiest-floor">-</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-label">Elevator Utilization</div>
+                        <div class="analytics-value" id="analytics-utilization">0%</div>
+                    </div>
+                    <div class="analytics-card">
+                        <div class="analytics-label">Completed Trips</div>
+                        <div class="analytics-value" id="analytics-completed-trips">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="battle-panel">
+        <h3>Algorithm Battle: FCFS vs LOOK</h3>
+        <div class="battle-controls">
+            <button onclick="startAlgorithmBattle()" id="battle-btn">Start Battle</button>
+            <button onclick="clearBattleResults()" class="battle-clear">Clear Results</button>
+        </div>
+        <div class="battle-results" id="battle-results">
+            <div class="battle-col">
+                <h4>FCFS</h4>
+                <div class="battle-stat"><span>Avg Wait:</span> <span id="battle-fcfs-wait">-</span></div>
+                <div class="battle-stat"><span>Total Distance:</span> <span id="battle-fcfs-distance">-</span> floors</div>
+                <div class="battle-stat"><span>Requests Served:</span> <span id="battle-fcfs-served">-</span></div>
+            </div>
+            <div class="battle-col">
+                <h4>LOOK</h4>
+                <div class="battle-stat"><span>Avg Wait:</span> <span id="battle-look-wait">-</span></div>
+                <div class="battle-stat"><span>Total Distance:</span> <span id="battle-look-distance">-</span> floors</div>
+                <div class="battle-stat"><span>Requests Served:</span> <span id="battle-look-served">-</span></div>
+            </div>
+            <div class="battle-col battle-winner" id="battle-winner">
+                <h4>Winner</h4>
+                <div id="battle-winner-text">-</div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="chart-container">
+        <h3>Algorithm Performance Comparison</h3>
+        <canvas id="comparisonChart"></canvas>
+    </div>
+
+    
+    <div class="log-container">
+        <h3>Request Log</h3>
+        <div id="request-log" class="log"></div>
+    </div>
+
+    
+    <div class="allocation-panel">
+        <h3>Smart Allocation</h3>
+        <div id="allocation-reason">Waiting for floor request...</div>
+        <div id="allocation-eta">Estimated pickup: --</div>
+    </div>
+
+    
+    <div class="destination-panel" id="destination-panel" style="display:none;">
+        <h3>Select Destination Floor</h3>
+        <p>Elevator <span id="dest-elevator-id">#</span> is at Floor <span id="dest-current-floor">-</span></p>
+        <div class="destination-floors" id="destination-floors">
+            
+        </div>
+        <button onclick="closeDestinationPanel()">Close</button>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        const matrixCanvas = document.getElementById('matrix-canvas');
+        const ctx = matrixCanvas.getContext('2d');
+
+        matrixCanvas.height = window.innerHeight;
+        matrixCanvas.width = window.innerWidth;
+
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const numbers = '0123456789';
+        const alphabet = katakana + latin + numbers;
+
+        const fontSize = 16;
+        const columns = matrixCanvas.width / fontSize;
+
+        const drops = [];
+        for (let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function draw() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
+
+            ctx.fillStyle = '#00ff00';
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > matrixCanvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        window.addEventListener('resize', () => {
+            matrixCanvas.height = window.innerHeight;
+            matrixCanvas.width = window.innerWidth;
+        });
+    </script>
+    
+    
+    <div class="matrix-footer-center">
+        <p>Designed & Developed by Keya Sen</p>
+        <p>© 2026 · All Rights Reserved</p>
+    </div>
+</body>
+</html>
