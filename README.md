@@ -31,6 +31,16 @@ The elevator continues in its current direction and serves requests along the wa
 - CSS
 - JavaScript
 - Canvas API
+## Screenshots
+
+### Main Dashboard
+![NEXUS LIFT Dashboard](./Screenshot%202026-12-14%20140022.png)
+
+### Elevator Simulation
+![Elevator Simulation](./Screenshot%202026-12-14%20140102.png)
+
+### Algorithm Battle – FCFS vs LOOK
+![Algorithm Battle](./Screenshot%202026-12-14%20142718.png)
 
 ## Run Locally
 
