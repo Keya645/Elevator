@@ -62,7 +62,8 @@ The elevator continues in its current direction and serves requests along the wa
 - How to manage multiple requests.
 - How to use JavaScript for animations and dynamic updates.
 - How to visualize algorithm performance.
-
+## Live
+[https://keya645.github.io/Elevator/](https://keya645.github.io/Elevator/)
 ## Author
 
 **Keya Sen**
